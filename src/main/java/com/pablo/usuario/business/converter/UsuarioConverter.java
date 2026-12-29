@@ -12,11 +12,19 @@ import com.pablo.usuario.business.DTO.UsuarioDTO;
 import com.pablo.usuario.infrastructure.entity.Endereco;
 import com.pablo.usuario.infrastructure.entity.Telefone;
 import com.pablo.usuario.infrastructure.entity.Usuario;
+import com.pablo.usuario.infrastructure.exceptions.ConflictException;
+import com.pablo.usuario.infrastructure.repository.UsuarioRepository;
 
 @Component
 public class UsuarioConverter {
 
     // DTO para entidade
+
+    private final UsuarioRepository usuarioRepository;
+
+    UsuarioConverter(UsuarioRepository usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
+    }
 
     public Usuario paraUsuario(UsuarioDTO usuarioDTO) {
         return Usuario.builder()
@@ -58,7 +66,6 @@ public class UsuarioConverter {
                 .build();
     }
 
-
     // Entidade para DTO
 
     public UsuarioDTO paraUsuarioDTO(Usuario usuario) {
@@ -99,4 +106,6 @@ public class UsuarioConverter {
                 .ddd(telefone.getDdd())
                 .build();
     }
+
+   
 }
